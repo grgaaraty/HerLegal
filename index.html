@@ -1,136 +1,1603 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>HerLegal – Legal Awareness for Women in Nepal</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerLegal - Legal Awareness Platform for Women in Nepal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 30px;
-      line-height: 1.6;
-      background-color: #f9f9f9;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
 
-    header {
-      background-color: #6a1b9a;
-      color: white;
-      padding: 20px;
-      text-align: center;
-    }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
 
-    section {
-      background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 5px;
-    }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
 
-    h2 {
-      color: #6a1b9a;
-    }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
 
-    ul {
-      margin-left: 20px;
-    }
+        .header p {
+            font-size: 1em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
 
-    .law {
-      border: 1px solid #ddd;
-      padding: 15px;
-      margin-top: 10px;
-    }
+        .language-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+            display: flex;
+            gap: 10px;
+        }
 
-    footer {
-      margin-top: 30px;
-      text-align: center;
-      font-size: 14px;
-      color: gray;
-    }
-  </style>
+        .lang-btn {
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9em;
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #667eea;
+            border-color: white;
+            font-weight: bold;
+        }
+
+        .search-container {
+            padding: 25px 20px;
+            background-color: white;
+            border-bottom: 2px solid #e0e0e0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .info-section {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .info-box {
+            background-color: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .info-box h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .info-box li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .info-box li:hover {
+            transform: translateX(5px);
+            color: #667eea;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+            display: block;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background-color: #f8f9fa;
+        }
+
+        .search-bar:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: scale(1.02);
+        }
+
+        .search-bar::placeholder {
+            color: #999;
+        }
+
+        .main-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 30px auto;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        .categories-section {
+            flex: 1;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .categories-section:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .categories-section h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            font-size: 1.4em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 15px 18px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .category-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+
+        .category-item span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .category-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.2);
+        }
+
+        .category-item:hover::before {
+            width: 100%;
+        }
+
+        .category-item:hover span {
+            color: white;
+        }
+
+        .category-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-left-color: #764ba2;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .category-item.active span {
+            color: white;
+        }
+
+        .details-section {
+            flex: 1;
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            min-height: 400px;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .details-section:hover {
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .details-section h2 {
+            margin-bottom: 20px;
+            color: #667eea;
+            font-size: 1.4em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .law-detail {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .law-detail.active {
+            display: block;
+        }
+
+        .law-detail h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .law-detail p {
+            margin-bottom: 18px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .law-detail .section-title {
+            font-weight: bold;
+            color: #764ba2;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            display: inline-block;
+            padding: 5px 12px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+        }
+
+        .law-detail .helpline {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 18px;
+            border-left: 5px solid #4caf50;
+            margin-top: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(76, 175, 80, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .law-detail .helpline:hover {
+            transform: scale(1.02);
+        }
+
+        .law-detail .helpline strong {
+            color: #2e7d32;
+            font-size: 1.1em;
+        }
+
+        .placeholder {
+            text-align: center;
+            color: #999;
+            padding: 60px 20px;
+            font-style: italic;
+            font-size: 1.1em;
+        }
+
+        .placeholder::before {
+            content: '👈';
+            display: block;
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .emergency-section {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 35px 25px;
+            margin: 40px 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(238, 90, 111, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-section::before {
+            content: '⚠️';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3em;
+            opacity: 0.2;
+        }
+
+        .emergency-section h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .emergency-numbers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .emergency-item {
+            background-color: rgba(255,255,255,0.25);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 8px;
+            min-width: 200px;
+            transition: all 0.3s ease;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+        }
+
+        .emergency-item:hover {
+            background-color: rgba(255,255,255,0.35);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .emergency-item strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .emergency-item .number {
+            font-size: 2em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 0.9em;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .emergency-numbers {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .emergency-item {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .category-item {
+                padding: 12px 15px;
+            }
+        }
+
+        .category-item {
+            display: block;
+            opacity: 1;
+        }
+
+        .chat-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .chat-container {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h2 {
+            margin: 0;
+            font-size: 1.5em;
+        }
+
+        .chat-info {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .post-form {
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .posts-container {
+            padding: 25px;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .post {
+            background-color: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .post-author {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9em;
+        }
+
+        .post-date {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .post-content {
+            color: #333;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .reply-btn {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.9em;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .reply-btn:hover {
+            background-color: #e8eaf6;
+        }
+
+        .replies-container {
+            margin-top: 15px;
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+        }
+
+        .reply {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #764ba2;
+        }
+
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .reply-author {
+            font-weight: bold;
+            color: #764ba2;
+            font-size: 0.85em;
+        }
+
+        .reply-date {
+            color: #999;
+            font-size: 0.8em;
+        }
+
+        .reply-content {
+            color: #555;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .reply-form {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .reply-form.active {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state::before {
+            content: '💬';
+            display: block;
+            font-size: 3em;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .language-toggle {
+                position: static;
+                justify-content: center;
+                margin-top: 15px;
+            }
+
+            .chat-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .posts-container {
+                max-height: 500px;
+            }
+        }
+    </style>
 </head>
-
 <body>
+    <div class="header">
+        <div class="language-toggle">
+            <button class="lang-btn active" id="langEn" data-lang="en">English</button>
+            <button class="lang-btn" id="langNp" data-lang="np">नेपाली</button>
+        </div>
+        <h1>HerLegal</h1>
+        <p data-en="Legal Awareness Platform for Women in Nepal" data-np="नेपालका महिलाहरूको लागि कानूनी जागरूकता मञ्च">Legal Awareness Platform for Women in Nepal</p>
+    </div>
 
-<header>
-  <h1>HerLegal</h1>
-  <p>Legal Awareness Platform for Women in Nepal</p>
-</header>
+    <div class="search-container">
+        <input type="text" class="search-bar" id="searchBar" placeholder="Search for a law category..." data-placeholder-en="Search for a law category..." data-placeholder-np="कानून श्रेणी खोज्नुहोस्...">
+    </div>
 
-<section>
-  <h2>About HerLegal</h2>
-  <p>
-    HerLegal is a minimum viable web application designed to help women and girls
-    in Nepal understand their legal rights, protection laws, and emergency services.
-    Many women are unaware of laws related to domestic violence, sexual harassment,
-    child marriage, and property rights. HerLegal provides simple, organized, and
-    accessible legal information in one platform.
-  </p>
-</section>
+    <div class="info-section">
+        <div class="info-box">
+            <h2 data-en="About HerLegal" data-np="HerLegal को बारेमा">About HerLegal</h2>
+            <p data-en="HerLegal is a minimum viable web application designed to help women and girls in Nepal understand their legal rights, protection laws, and emergency services. Many women are unaware of laws related to domestic violence, sexual harassment, child marriage, and property rights. HerLegal provides simple, organized, and accessible legal information in one platform." data-np="HerLegal नेपालका महिला र बालिकाहरूलाई आफ्ना कानूनी अधिकार, सुरक्षा कानून, र आपतकालीन सेवाहरू बुझ्न मद्दत गर्न डिजाइन गरिएको न्यूनतम व्यवहार्य वेब अनुप्रयोग हो। धेरै महिलाहरू घरेलु हिंसा, यौन उत्पीडन, बाल विवाह, र सम्पत्ति अधिकार सम्बन्धी कानूनहरूबारे अनभिज्ञ छन्। HerLegal ले एक मञ्चमा सरल, संगठित, र पहुँचयोग्य कानूनी जानकारी प्रदान गर्दछ।">
+                HerLegal is a minimum viable web application designed to help women and girls
+                in Nepal understand their legal rights, protection laws, and emergency services.
+                Many women are unaware of laws related to domestic violence, sexual harassment,
+                child marriage, and property rights. HerLegal provides simple, organized, and
+                accessible legal information in one platform.
+            </p>
+        </div>
 
-<section>
-  <h2>Key Features (MVP)</h2>
-  <ul>
-    <li>Organized law categories related to women and children</li>
-    <li>Clear explanation of laws and punishments</li>
-    <li>Emergency helpline information</li>
-    <li>Simple and clean interface</li>
-    <li>Keyword-based law search (future enhancement)</li>
-  </ul>
-</section>
+        <div class="info-box">
+            <h2 data-en="Key Features (MVP)" data-np="मुख्य विशेषताहरू (MVP)">Key Features (MVP)</h2>
+            <ul>
+                <li data-en="Organized law categories related to women and children" data-np="महिला र बालबालिकासम्बन्धी संगठित कानून श्रेणीहरू">Organized law categories related to women and children</li>
+                <li data-en="Clear explanation of laws and punishments" data-np="कानून र सजायको स्पष्ट व्याख्या">Clear explanation of laws and punishments</li>
+                <li data-en="Emergency helpline information" data-np="आपतकालीन हेल्पलाइन जानकारी">Emergency helpline information</li>
+                <li data-en="Simple and clean interface" data-np="सरल र सफा इन्टरफेस">Simple and clean interface</li>
+                <li data-en="Keyword-based law search (future enhancement)" data-np="कीवर्ड-आधारित कानून खोज (भविष्यको वृद्धि)">Keyword-based law search (future enhancement)</li>
+            </ul>
+        </div>
+    </div>
 
-<section>
-  <h2>Women-Related Laws</h2>
+    <div class="main-container">
+        <div class="categories-section">
+            <h2 data-en="Law Categories" data-np="कानून श्रेणीहरू">Law Categories</h2>
+            <ul class="category-list" id="categoryList">
+                <li class="category-item" data-category="domestic-violence"><span data-en="Domestic Violence" data-np="घरेलु हिंसा">Domestic Violence</span></li>
+                <li class="category-item" data-category="sexual-harassment"><span data-en="Sexual Harassment" data-np="यौन उत्पीडन">Sexual Harassment</span></li>
+                <li class="category-item" data-category="child-marriage"><span data-en="Child Marriage" data-np="बाल विवाह">Child Marriage</span></li>
+                <li class="category-item" data-category="property-rights"><span data-en="Property Rights" data-np="सम्पत्ति अधिकार">Property Rights</span></li>
+                <li class="category-item" data-category="dowry"><span data-en="Dowry Prohibition" data-np="दाइजो निषेध">Dowry Prohibition</span></li>
+                <li class="category-item" data-category="trafficking"><span data-en="Human Trafficking" data-np="मानव तस्करी">Human Trafficking</span></li>
+                <li class="category-item" data-category="workplace-harassment"><span data-en="Workplace Harassment" data-np="कार्यस्थल उत्पीडन">Workplace Harassment</span></li>
+                <li class="category-item" data-category="rape"><span data-en="Rape and Sexual Assault" data-np="बलात्कार र यौन हमला">Rape and Sexual Assault</span></li>
+            </ul>
+        </div>
 
-  <div class="law">
-    <h3>Domestic Violence Act</h3>
-    <p>
-      Protects women from physical, mental, sexual, and economic violence.
-    </p>
-    <p><strong>Punishment:</strong> Fine or imprisonment depending on severity</p>
-    <p><strong>Helpline:</strong> 1145</p>
-  </div>
+        <div class="details-section">
+            <h2 data-en="Law Details" data-np="कानून विवरण">Law Details</h2>
+            <div class="placeholder" id="placeholder" data-en="Select a law category to view details" data-np="विवरण हेर्न कानून श्रेणी छान्नुहोस्">Select a law category to view details</div>
+            <div class="law-detail" id="domestic-violence">
+                <h3>Domestic Violence</h3>
+                <p>This law protects women from physical, mental, sexual, and economic abuse within their homes and family relationships.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protection from violence by family members, including spouses, parents, in-laws, or other relatives living in the same household.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Offenders can face imprisonment up to 3 years and fines. The court can also issue protection orders to prevent further violence.</p>
+                <div class="helpline">
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="sexual-harassment">
+                <h3>Sexual Harassment</h3>
+                <p>This law protects women from unwanted sexual advances, comments, or behavior in public places, workplaces, and educational institutions.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protection from sexual harassment at work, in public spaces, during transportation, and in educational settings.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Offenders can face imprisonment up to 1 year and fines up to Rs. 50,000. Employers who fail to address complaints may also face penalties.</p>
+                <div class="helpline">
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="child-marriage">
+                <h3>Child Marriage</h3>
+                <p>This law prohibits marriage of girls below 20 years of age and boys below 22 years of age in Nepal.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protects children from being forced into marriage before reaching the legal age, ensuring their right to education and development.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Those who arrange or conduct child marriages can face imprisonment up to 3 years and fines up to Rs. 30,000. The marriage itself is considered void.</p>
+                <div class="helpline">
+                    <strong>Child Helpline:</strong> 1098<br>
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="property-rights">
+                <h3>Property Rights</h3>
+                <p>This law ensures equal rights for women to inherit, own, and manage property, including parental and marital property.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Equal inheritance rights for daughters and sons, rights to property acquired during marriage, and protection from being denied property based on gender.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Those who illegally deprive women of their property rights can face legal action. Courts can order restoration of property and compensation.</p>
+                <div class="helpline">
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="dowry">
+                <h3>Dowry Prohibition</h3>
+                <p>This law prohibits the practice of giving or receiving dowry in connection with marriage.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protects women and their families from being forced to give dowry, and protects brides from harassment or violence related to dowry demands.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Those who give, take, or demand dowry can face imprisonment up to 3 years and fines up to Rs. 25,000. The dowry amount may also be confiscated.</p>
+                <div class="helpline">
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="trafficking">
+                <h3>Human Trafficking</h3>
+                <p>This law protects women and children from being trafficked for forced labor, sexual exploitation, or other forms of abuse.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protection from being sold, transported, or forced into exploitative situations, including forced prostitution, labor, or organ removal.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Traffickers can face severe penalties including imprisonment up to 20 years and fines up to Rs. 1,000,000. The punishment is more severe if the victim is a minor.</p>
+                <div class="helpline">
+                    <strong>Police:</strong> 100<br>
+                    <strong>Child Helpline:</strong> 1098<br>
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="workplace-harassment">
+                <h3>Workplace Harassment</h3>
+                <p>This law protects employees from harassment, discrimination, and abuse in the workplace based on gender.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protection from sexual harassment, gender-based discrimination, unequal pay, and unfair treatment at work.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Employers who fail to address harassment can face fines and legal action. Harassers may face imprisonment and compensation to victims.</p>
+                <div class="helpline">
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+            <div class="law-detail" id="rape">
+                <h3>Rape and Sexual Assault</h3>
+                <p>This law provides strong protection against rape and other forms of sexual assault, with severe penalties for offenders.</p>
+                <div class="section-title">What it protects:</div>
+                <p>Protection from all forms of non-consensual sexual acts, including rape, attempted rape, and sexual assault.</p>
+                <div class="section-title">Punishment:</div>
+                <p>Rape can result in imprisonment from 10 to 15 years. If the victim is below 14 years, the punishment is more severe, with possible life imprisonment.</p>
+                <div class="helpline">
+                    <strong>Police:</strong> 100<br>
+                    <strong>Women Helpline:</strong> 1145
+                </div>
+            </div>
+        </div>
+    </div>
 
-  <div class="law">
-    <h3>Sexual Harassment</h3>
-    <p>
-      Prohibits unwanted sexual behavior at workplaces and public places.
-    </p>
-    <p><strong>Punishment:</strong> Legal action including fine or jail</p>
-    <p><strong>Helpline:</strong> 1145</p>
-  </div>
+    <div class="chat-section">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div>
+                    <h2 data-en="Discussion Forum" data-np="वार्तालाप मञ्च">Discussion Forum</h2>
+                    <div class="chat-info" data-en="Share your experiences and get support anonymously" data-np="आफ्नो अनुभव साझेदारी गर्नुहोस् र गुमनाम रूपमा सहयोग पाउनुहोस्">Share your experiences and get support anonymously</div>
+                </div>
+            </div>
+            <div class="post-form">
+                <form id="postForm">
+                    <div class="form-group">
+                        <label data-en="Post Title" data-np="पोस्ट शीर्षक">Post Title</label>
+                        <input type="text" class="form-input" id="postTitle" placeholder="Enter a title for your post..." data-placeholder-en="Enter a title for your post..." data-placeholder-np="आफ्नो पोस्टको लागि शीर्षक प्रविष्ट गर्नुहोस्..." required>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Your Message" data-np="तपाईंको सन्देश">Your Message</label>
+                        <textarea class="form-textarea" id="postContent" placeholder="Share your thoughts or ask a question..." data-placeholder-en="Share your thoughts or ask a question..." data-placeholder-np="आफ्नो विचार साझेदारी गर्नुहोस् वा प्रश्न सोध्नुहोस्..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-en="Post" data-np="पोस्ट गर्नुहोस्">Post</button>
+                </form>
+            </div>
+            <div class="posts-container" id="postsContainer">
+                <div class="empty-state" id="emptyState" data-en="No posts yet. Be the first to share!" data-np="अहिले सम्म कुनै पोस्ट छैन। पहिलो हुनुहोस् र साझेदारी गर्नुहोस्!">No posts yet. Be the first to share!</div>
+            </div>
+        </div>
+    </div>
 
-  <div class="law">
-    <h3>Child Marriage Act</h3>
-    <p>
-      Declares marriage below the legal age as a criminal offense.
-    </p>
-    <p><strong>Punishment:</strong> Imprisonment and fine</p>
-    <p><strong>Helpline:</strong> 1098</p>
-  </div>
+    <div class="emergency-section">
+        <h2 data-en="Emergency Contacts" data-np="आपतकालीन सम्पर्क">Emergency Contacts</h2>
+        <p data-en="In case of emergency, contact these helplines immediately:" data-np="आपतकालीन अवस्थामा, तुरुन्त यी हेल्पलाइनहरूमा सम्पर्क गर्नुहोस्:">In case of emergency, contact these helplines immediately:</p>
+        <div class="emergency-numbers">
+            <div class="emergency-item">
+                <strong data-en="Police" data-np="प्रहरी">Police</strong>
+                <div class="number">100</div>
+            </div>
+            <div class="emergency-item">
+                <strong data-en="Women Helpline" data-np="महिला हेल्पलाइन">Women Helpline</strong>
+                <div class="number">1145</div>
+            </div>
+            <div class="emergency-item">
+                <strong data-en="Child Helpline" data-np="बाल हेल्पलाइन">Child Helpline</strong>
+                <div class="number">1098</div>
+            </div>
+        </div>
+    </div>
 
-  <div class="law">
-    <h3>Property Rights</h3>
-    <p>
-      Ensures equal parental property rights for women.
-    </p>
-    <p><strong>Punishment:</strong> Legal compensation</p>
-    <p><strong>Helpline:</strong> 1145</p>
-  </div>
+    <div class="footer">
+        <p data-en="HerLegal – Educational purpose only" data-np="HerLegal – शैक्षिक उद्देश्य मात्र">HerLegal – Educational purpose only</p>
+    </div>
 
-</section>
+    <script>
+        const lawsData = {
+            'domestic-violence': {
+                title: 'Domestic Violence',
+                description: 'This law protects women from physical, mental, sexual, and economic abuse within their homes and family relationships.',
+                protection: 'Protection from violence by family members, including spouses, parents, in-laws, or other relatives living in the same household.',
+                punishment: 'Offenders can face imprisonment up to 3 years and fines. The court can also issue protection orders to prevent further violence.',
+                helpline: 'Women Helpline: 1145'
+            },
+            'sexual-harassment': {
+                title: 'Sexual Harassment',
+                description: 'This law protects women from unwanted sexual advances, comments, or behavior in public places, workplaces, and educational institutions.',
+                protection: 'Protection from sexual harassment at work, in public spaces, during transportation, and in educational settings.',
+                punishment: 'Offenders can face imprisonment up to 1 year and fines up to Rs. 50,000. Employers who fail to address complaints may also face penalties.',
+                helpline: 'Women Helpline: 1145'
+            },
+            'child-marriage': {
+                title: 'Child Marriage',
+                description: 'This law prohibits marriage of girls below 20 years of age and boys below 22 years of age in Nepal.',
+                protection: 'Protects children from being forced into marriage before reaching the legal age, ensuring their right to education and development.',
+                punishment: 'Those who arrange or conduct child marriages can face imprisonment up to 3 years and fines up to Rs. 30,000. The marriage itself is considered void.',
+                helpline: 'Child Helpline: 1098\nWomen Helpline: 1145'
+            },
+            'property-rights': {
+                title: 'Property Rights',
+                description: 'This law ensures equal rights for women to inherit, own, and manage property, including parental and marital property.',
+                protection: 'Equal inheritance rights for daughters and sons, rights to property acquired during marriage, and protection from being denied property based on gender.',
+                punishment: 'Those who illegally deprive women of their property rights can face legal action. Courts can order restoration of property and compensation.',
+                helpline: 'Women Helpline: 1145'
+            },
+            'dowry': {
+                title: 'Dowry Prohibition',
+                description: 'This law prohibits the practice of giving or receiving dowry in connection with marriage.',
+                protection: 'Protects women and their families from being forced to give dowry, and protects brides from harassment or violence related to dowry demands.',
+                punishment: 'Those who give, take, or demand dowry can face imprisonment up to 3 years and fines up to Rs. 25,000. The dowry amount may also be confiscated.',
+                helpline: 'Women Helpline: 1145'
+            },
+            'trafficking': {
+                title: 'Human Trafficking',
+                description: 'This law protects women and children from being trafficked for forced labor, sexual exploitation, or other forms of abuse.',
+                protection: 'Protection from being sold, transported, or forced into exploitative situations, including forced prostitution, labor, or organ removal.',
+                punishment: 'Traffickers can face severe penalties including imprisonment up to 20 years and fines up to Rs. 1,000,000. The punishment is more severe if the victim is a minor.',
+                helpline: 'Police: 100\nChild Helpline: 1098\nWomen Helpline: 1145'
+            },
+            'workplace-harassment': {
+                title: 'Workplace Harassment',
+                description: 'This law protects employees from harassment, discrimination, and abuse in the workplace based on gender.',
+                protection: 'Protection from sexual harassment, gender-based discrimination, unequal pay, and unfair treatment at work.',
+                punishment: 'Employers who fail to address harassment can face fines and legal action. Harassers may face imprisonment and compensation to victims.',
+                helpline: 'Women Helpline: 1145'
+            },
+            'rape': {
+                title: 'Rape and Sexual Assault',
+                description: 'This law provides strong protection against rape and other forms of sexual assault, with severe penalties for offenders.',
+                protection: 'Protection from all forms of non-consensual sexual acts, including rape, attempted rape, and sexual assault.',
+                punishment: 'Rape can result in imprisonment from 10 to 15 years. If the victim is below 14 years, the punishment is more severe, with possible life imprisonment.',
+                helpline: 'Police: 100\nWomen Helpline: 1145'
+            }
+        };
 
-<section>
-  <h2>Emergency Contacts</h2>
-  <ul>
-    <li><strong>Police:</strong> 100</li>
-    <li><strong>Women Helpline:</strong> 1145</li>
-    <li><strong>Child Helpline:</strong> 1098</li>
-  </ul>
-</section>
+        const searchBar = document.getElementById('searchBar');
+        const categoryList = document.getElementById('categoryList');
+        const categoryItems = document.querySelectorAll('.category-item');
+        const placeholder = document.getElementById('placeholder');
+        const lawDetails = document.querySelectorAll('.law-detail');
+        const detailsSection = document.querySelector('.details-section');
 
-<footer>
-  <p>HerLegal – Educational purpose only</p>
-</footer>
+        function showLawDetail(categoryId) {
+            placeholder.style.display = 'none';
+            lawDetails.forEach(detail => {
+                detail.classList.remove('active');
+            });
+            const targetDetail = document.getElementById(categoryId);
+            if (targetDetail) {
+                targetDetail.classList.add('active');
+                // Smooth scroll to details section on mobile
+                if (window.innerWidth <= 768) {
+                    detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
 
+        function updateActiveCategory(clickedItem) {
+            categoryItems.forEach(item => {
+                item.classList.remove('active');
+            });
+            clickedItem.classList.add('active');
+        }
+
+        // Add click animation
+        function addClickAnimation(element) {
+            element.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                element.style.transform = '';
+            }, 150);
+        }
+
+        categoryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                addClickAnimation(this);
+                const categoryId = this.getAttribute('data-category');
+                setTimeout(() => {
+                    showLawDetail(categoryId);
+                    updateActiveCategory(this);
+                }, 100);
+            });
+
+            // Add keyboard navigation
+            item.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                }
+            });
+
+            // Make items focusable
+            item.setAttribute('tabindex', '0');
+        });
+
+        // Enhanced search with real-time feedback
+        let searchTimeout;
+        searchBar.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            const searchTerm = this.value.toLowerCase().trim();
+            
+            searchTimeout = setTimeout(() => {
+                let visibleCount = 0;
+                categoryItems.forEach(item => {
+                    const categoryText = item.textContent.toLowerCase();
+                    if (categoryText.includes(searchTerm)) {
+                        item.style.display = 'block';
+                        item.style.opacity = '0';
+                        setTimeout(() => {
+                            item.style.transition = 'opacity 0.3s ease';
+                            item.style.opacity = '1';
+                        }, 10);
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                // Update placeholder if no results
+                if (visibleCount === 0 && searchTerm !== '') {
+                    if (!document.querySelector('.no-results')) {
+                        const noResults = document.createElement('li');
+                        noResults.className = 'no-results';
+                        noResults.style.padding = '20px';
+                        noResults.style.textAlign = 'center';
+                        noResults.style.color = '#999';
+                        noResults.textContent = 'No matching categories found';
+                        categoryList.appendChild(noResults);
+                    }
+                } else {
+                    const noResults = document.querySelector('.no-results');
+                    if (noResults) {
+                        noResults.remove();
+                    }
+                }
+            }, 100);
+        });
+
+        // Enhanced Enter key functionality
+        searchBar.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const visibleItems = Array.from(categoryItems).filter(item => 
+                    item.style.display !== 'none' && item.style.display !== ''
+                );
+                if (visibleItems.length > 0) {
+                    visibleItems[0].click();
+                    this.blur();
+                }
+            }
+        });
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        // Add click effect to emergency numbers
+        const emergencyItems = document.querySelectorAll('.emergency-item');
+        emergencyItems.forEach(item => {
+            item.addEventListener('click', function() {
+                const number = this.querySelector('.number').textContent;
+                // Visual feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+
+        // Add fade-in animation on page load
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 0.5s ease';
+                document.body.style.opacity = '1';
+            }, 10);
+        });
+
+        // Add search bar focus animation
+        searchBar.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.01)';
+            this.parentElement.style.transition = 'transform 0.3s ease';
+        });
+
+        searchBar.addEventListener('blur', function() {
+            this.parentElement.style.transform = '';
+        });
+
+        // Language Toggle Functionality
+        let currentLang = 'en';
+        const langButtons = document.querySelectorAll('.lang-btn');
+        const translations = {
+            en: {
+                'Discussion Forum': 'Discussion Forum',
+                'Share your experiences and get support anonymously': 'Share your experiences and get support anonymously',
+                'Post Title': 'Post Title',
+                'Your Message': 'Your Message',
+                'Enter a title for your post...': 'Enter a title for your post...',
+                'Share your thoughts or ask a question...': 'Share your thoughts or ask a question...',
+                'Post': 'Post',
+                'No posts yet. Be the first to share!': 'No posts yet. Be the first to share!',
+                'Anonymous User': 'Anonymous User',
+                'Reply': 'Reply',
+                'Cancel': 'Cancel',
+                'Submit Reply': 'Submit Reply',
+                'Enter your reply...': 'Enter your reply...'
+            },
+            np: {
+                'Discussion Forum': 'वार्तालाप मञ्च',
+                'Share your experiences and get support anonymously': 'आफ्नो अनुभव साझेदारी गर्नुहोस् र गुमनाम रूपमा सहयोग पाउनुहोस्',
+                'Post Title': 'पोस्ट शीर्षक',
+                'Your Message': 'तपाईंको सन्देश',
+                'Enter a title for your post...': 'आफ्नो पोस्टको लागि शीर्षक प्रविष्ट गर्नुहोस्...',
+                'Share your thoughts or ask a question...': 'आफ्नो विचार साझेदारी गर्नुहोस् वा प्रश्न सोध्नुहोस्...',
+                'Post': 'पोस्ट गर्नुहोस्',
+                'No posts yet. Be the first to share!': 'अहिले सम्म कुनै पोस्ट छैन। पहिलो हुनुहोस् र साझेदारी गर्नुहोस्!',
+                'Anonymous User': 'गुमनाम प्रयोगकर्ता',
+                'Reply': 'जवाफ दिनुहोस्',
+                'Cancel': 'रद्द गर्नुहोस्',
+                'Submit Reply': 'जवाफ पेश गर्नुहोस्',
+                'Enter your reply...': 'आफ्नो जवाफ प्रविष्ट गर्नुहोस्...'
+            }
+        };
+
+        // Law details translations
+        const lawTranslations = {
+            'domestic-violence': {
+                en: {
+                    title: 'Domestic Violence',
+                    description: 'This law protects women from physical, mental, sexual, and economic abuse within their homes and family relationships.',
+                    protection: 'Protection from violence by family members, including spouses, parents, in-laws, or other relatives living in the same household.',
+                    punishment: 'Offenders can face imprisonment up to 3 years and fines. The court can also issue protection orders to prevent further violence.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline: 'Women Helpline:'
+                },
+                np: {
+                    title: 'घरेलु हिंसा',
+                    description: 'यो कानूनले महिलाहरूलाई आफ्नो घर र परिवार सम्बन्ध भित्र शारीरिक, मानसिक, यौन, र आर्थिक दुर्व्यवहारबाट सुरक्षा प्रदान गर्दछ।',
+                    protection: 'परिवारका सदस्यहरू, जसमा जीवनसाथी, आमाबुबा, ससुराली, वा उही घरमा बस्ने अन्य नातेदारहरूबाट हिंसाबाट सुरक्षा।',
+                    punishment: 'अपराधीहरूले ३ वर्षसम्म कारावास र जरिवाना भोग्न सक्छन्। अदालतले थप हिंसा रोक्न सुरक्षा आदेश पनि जारी गर्न सक्छ।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline: 'महिला हेल्पलाइन:'
+                }
+            },
+            'sexual-harassment': {
+                en: {
+                    title: 'Sexual Harassment',
+                    description: 'This law protects women from unwanted sexual advances, comments, or behavior in public places, workplaces, and educational institutions.',
+                    protection: 'Protection from sexual harassment at work, in public spaces, during transportation, and in educational settings.',
+                    punishment: 'Offenders can face imprisonment up to 1 year and fines up to Rs. 50,000. Employers who fail to address complaints may also face penalties.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline: 'Women Helpline:'
+                },
+                np: {
+                    title: 'यौन उत्पीडन',
+                    description: 'यो कानूनले महिलाहरूलाई सार्वजनिक ठाउँ, कार्यस्थल, र शैक्षिक संस्थाहरूमा अवांछित यौन अग्रसरता, टिप्पणी, वा व्यवहारबाट सुरक्षा प्रदान गर्दछ।',
+                    protection: 'काममा, सार्वजनिक ठाउँहरूमा, यातायातको समयमा, र शैक्षिक सेटिङहरूमा यौन उत्पीडनबाट सुरक्षा।',
+                    punishment: 'अपराधीहरूले १ वर्षसम्म कारावास र रु. ५०,००० सम्म जरिवाना भोग्न सक्छन्। शिकायतहरू सम्बोधन गर्न असफल नियोजकहरूले पनि जरिवाना भोग्न सक्छन्।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline: 'महिला हेल्पलाइन:'
+                }
+            },
+            'child-marriage': {
+                en: {
+                    title: 'Child Marriage',
+                    description: 'This law prohibits marriage of girls below 20 years of age and boys below 22 years of age in Nepal.',
+                    protection: 'Protects children from being forced into marriage before reaching the legal age, ensuring their right to education and development.',
+                    punishment: 'Those who arrange or conduct child marriages can face imprisonment up to 3 years and fines up to Rs. 30,000. The marriage itself is considered void.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline1: 'Child Helpline:',
+                    helpline2: 'Women Helpline:'
+                },
+                np: {
+                    title: 'बाल विवाह',
+                    description: 'यो कानूनले नेपालमा २० वर्ष मुनिका बालिका र २२ वर्ष मुनिका बालकहरूको विवाहलाई निषेध गर्दछ।',
+                    protection: 'कानूनी उमेर पुग्नु अघि विवाहमा बाध्य हुनबाट बालबालिकाहरूलाई सुरक्षा दिन्छ, शिक्षा र विकासको अधिकार सुनिश्चित गर्दछ।',
+                    punishment: 'बाल विवाह व्यवस्था गर्ने वा सम्पादन गर्नेहरूले ३ वर्षसम्म कारावास र रु. ३०,००० सम्म जरिवाना भोग्न सक्छन्। विवाह आफैं अवैध मानिन्छ।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline1: 'बाल हेल्पलाइन:',
+                    helpline2: 'महिला हेल्पलाइन:'
+                }
+            },
+            'property-rights': {
+                en: {
+                    title: 'Property Rights',
+                    description: 'This law ensures equal rights for women to inherit, own, and manage property, including parental and marital property.',
+                    protection: 'Equal inheritance rights for daughters and sons, rights to property acquired during marriage, and protection from being denied property based on gender.',
+                    punishment: 'Those who illegally deprive women of their property rights can face legal action. Courts can order restoration of property and compensation.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline: 'Women Helpline:'
+                },
+                np: {
+                    title: 'सम्पत्ति अधिकार',
+                    description: 'यो कानूनले महिलाहरूलाई बुबाआमाको र वैवाहिक सम्पत्ति सहित सम्पत्ति उत्तराधिकार, स्वामित्व, र व्यवस्थापन गर्न समान अधिकार सुनिश्चित गर्दछ।',
+                    protection: 'छोरी र छोराहरूको समान उत्तराधिकार अधिकार, विवाहको समयमा प्राप्त सम्पत्तिको अधिकार, र लिङ्ग आधारमा सम्पत्तिबाट वञ्चित हुनबाट सुरक्षा।',
+                    punishment: 'महिलाहरूलाई आफ्नो सम्पत्ति अधिकारबाट अवैध रूपमा वञ्चित गर्नेहरूले कानूनी कारबाही भोग्न सक्छन्। अदालतले सम्पत्ति पुनर्स्थापना र क्षतिपूर्तिको आदेश दिन सक्छ।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline: 'महिला हेल्पलाइन:'
+                }
+            },
+            'dowry': {
+                en: {
+                    title: 'Dowry Prohibition',
+                    description: 'This law prohibits the practice of giving or receiving dowry in connection with marriage.',
+                    protection: 'Protects women and their families from being forced to give dowry, and protects brides from harassment or violence related to dowry demands.',
+                    punishment: 'Those who give, take, or demand dowry can face imprisonment up to 3 years and fines up to Rs. 25,000. The dowry amount may also be confiscated.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline: 'Women Helpline:'
+                },
+                np: {
+                    title: 'दाइजो निषेध',
+                    description: 'यो कानूनले विवाह सम्बन्धमा दाइजो दिने वा लिने अभ्यासलाई निषेध गर्दछ।',
+                    protection: 'महिलाहरू र तिनीहरूका परिवारहरूलाई दाइजो दिन बाध्य हुनबाट सुरक्षा दिन्छ, र दाइजो माग सम्बन्धी उत्पीडन वा हिंसाबाट दुलहीलाई सुरक्षा दिन्छ।',
+                    punishment: 'दाइजो दिने, लिने, वा माग्नेहरूले ३ वर्षसम्म कारावास र रु. २५,००० सम्म जरिवाना भोग्न सक्छन्। दाइजो रकम पनि जफत गर्न सकिन्छ।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline: 'महिला हेल्पलाइन:'
+                }
+            },
+            'trafficking': {
+                en: {
+                    title: 'Human Trafficking',
+                    description: 'This law protects women and children from being trafficked for forced labor, sexual exploitation, or other forms of abuse.',
+                    protection: 'Protection from being sold, transported, or forced into exploitative situations, including forced prostitution, labor, or organ removal.',
+                    punishment: 'Traffickers can face severe penalties including imprisonment up to 20 years and fines up to Rs. 1,000,000. The punishment is more severe if the victim is a minor.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline1: 'Police:',
+                    helpline2: 'Child Helpline:',
+                    helpline3: 'Women Helpline:'
+                },
+                np: {
+                    title: 'मानव तस्करी',
+                    description: 'यो कानूनले महिला र बालबालिकाहरूलाई बलपूर्वक श्रम, यौन शोषण, वा अन्य दुर्व्यवहारको लागि तस्करी हुनबाट सुरक्षा दिन्छ।',
+                    protection: 'बेचिनु, ढुवानी, वा शोषणकारी अवस्थामा बाध्य हुनबाट सुरक्षा, जसमा बलपूर्वक वेश्यावृत्ति, श्रम, वा अङ्ग निकाल्ने समावेश छ।',
+                    punishment: 'तस्करहरूले २० वर्षसम्म कारावास र रु. १,०००,००० सम्म जरिवाना सहित कडा सजाय भोग्न सक्छन्। पीडित नाबालिग भएमा सजाय अझ कडा हुन्छ।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline1: 'प्रहरी:',
+                    helpline2: 'बाल हेल्पलाइन:',
+                    helpline3: 'महिला हेल्पलाइन:'
+                }
+            },
+            'workplace-harassment': {
+                en: {
+                    title: 'Workplace Harassment',
+                    description: 'This law protects employees from harassment, discrimination, and abuse in the workplace based on gender.',
+                    protection: 'Protection from sexual harassment, gender-based discrimination, unequal pay, and unfair treatment at work.',
+                    punishment: 'Employers who fail to address harassment can face fines and legal action. Harassers may face imprisonment and compensation to victims.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline: 'Women Helpline:'
+                },
+                np: {
+                    title: 'कार्यस्थल उत्पीडन',
+                    description: 'यो कानूनले कर्मचारीहरूलाई कार्यस्थलमा लिङ्ग आधारमा उत्पीडन, भेदभाव, र दुर्व्यवहारबाट सुरक्षा दिन्छ।',
+                    protection: 'यौन उत्पीडन, लिङ्ग-आधारित भेदभाव, असमान तलब, र काममा अन्यायपूर्ण व्यवहारबाट सुरक्षा।',
+                    punishment: 'उत्पीडन सम्बोधन गर्न असफल नियोजकहरूले जरिवाना र कानूनी कारबाही भोग्न सक्छन्। उत्पीडकहरूले कारावास र पीडितहरूलाई क्षतिपूर्ति भोग्न सक्छन्।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline: 'महिला हेल्पलाइन:'
+                }
+            },
+            'rape': {
+                en: {
+                    title: 'Rape and Sexual Assault',
+                    description: 'This law provides strong protection against rape and other forms of sexual assault, with severe penalties for offenders.',
+                    protection: 'Protection from all forms of non-consensual sexual acts, including rape, attempted rape, and sexual assault.',
+                    punishment: 'Rape can result in imprisonment from 10 to 15 years. If the victim is below 14 years, the punishment is more severe, with possible life imprisonment.',
+                    sectionTitle1: 'What it protects:',
+                    sectionTitle2: 'Punishment:',
+                    helpline1: 'Police:',
+                    helpline2: 'Women Helpline:'
+                },
+                np: {
+                    title: 'बलात्कार र यौन हमला',
+                    description: 'यो कानूनले बलात्कार र अन्य यौन हमलाहरू विरुद्ध कडा सुरक्षा प्रदान गर्दछ, अपराधीहरूको लागि कडा सजाय सहित।',
+                    protection: 'सहमतिविनाको सबै प्रकारका यौन कार्यहरूबाट सुरक्षा, जसमा बलात्कार, बलात्कारको प्रयास, र यौन हमला समावेश छ।',
+                    punishment: 'बलात्कारले १० देखि १५ वर्षसम्म कारावास हुन सक्छ। पीडित १४ वर्ष मुनिको भएमा, सजाय अझ कडा हुन्छ, सम्भावित आजीवन कारावास सहित।',
+                    sectionTitle1: 'यसले के सुरक्षा दिन्छ:',
+                    sectionTitle2: 'सजाय:',
+                    helpline1: 'प्रहरी:',
+                    helpline2: 'महिला हेल्पलाइन:'
+                }
+            }
+        };
+
+        function updateLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('herlegal_language', lang);
+            langButtons.forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update all elements with data-en and data-np attributes
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const attr = lang === 'en' ? 'data-en' : 'data-np';
+                const translation = el.getAttribute(attr);
+                if (translation) {
+                    el.textContent = translation;
+                }
+            });
+
+            // Update placeholders
+            document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+                if (lang === 'en') {
+                    el.placeholder = el.getAttribute('data-placeholder-en');
+                } else {
+                    el.placeholder = el.getAttribute('data-placeholder-np');
+                }
+            });
+
+            // Update law details
+            Object.keys(lawTranslations).forEach(lawId => {
+                const lawEl = document.getElementById(lawId);
+                if (lawEl) {
+                    const trans = lawTranslations[lawId][lang];
+                    const h3 = lawEl.querySelector('h3');
+                    const p = lawEl.querySelectorAll('p');
+                    const sectionTitles = lawEl.querySelectorAll('.section-title');
+                    const helpline = lawEl.querySelector('.helpline');
+
+                    if (h3) h3.textContent = trans.title;
+                    if (p.length > 0) p[0].textContent = trans.description;
+                    if (p.length > 1) p[1].textContent = trans.protection;
+                    if (p.length > 2) p[2].textContent = trans.punishment;
+                    if (sectionTitles.length > 0) sectionTitles[0].textContent = trans.sectionTitle1;
+                    if (sectionTitles.length > 1) sectionTitles[1].textContent = trans.sectionTitle2;
+                    
+                    if (helpline) {
+                        if (lawId === 'child-marriage') {
+                            helpline.innerHTML = `<strong>${trans.helpline1}</strong> 1098<br><strong>${trans.helpline2}</strong> 1145`;
+                        } else if (lawId === 'trafficking') {
+                            helpline.innerHTML = `<strong>${trans.helpline1}</strong> 100<br><strong>${trans.helpline2}</strong> 1098<br><strong>${trans.helpline3}</strong> 1145`;
+                        } else if (lawId === 'rape') {
+                            helpline.innerHTML = `<strong>${trans.helpline1}</strong> 100<br><strong>${trans.helpline2}</strong> 1145`;
+                        } else {
+                            helpline.innerHTML = `<strong>${trans.helpline}:</strong> 1145`;
+                        }
+                    }
+                }
+            });
+            
+            // Re-render posts to update language
+            renderAllPosts();
+        }
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.getAttribute('data-lang');
+                updateLanguage(lang);
+            });
+        });
+
+        // Load saved language preference
+        const savedLang = localStorage.getItem('herlegal_language') || 'en';
+        updateLanguage(savedLang);
+
+        // Chat/Forum Functionality
+        let posts = JSON.parse(localStorage.getItem('herlegal_posts')) || [];
+        
+        // Add example posts if no posts exist
+        if (posts.length === 0) {
+            posts = [
+                {
+                    id: '1',
+                    title: 'Need advice about property rights',
+                    content: 'I recently got married and my in-laws are saying I have no right to my husband\'s property. Can someone help me understand my rights?',
+                    author: 'BraveWarrior123',
+                    date: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    replies: [
+                        {
+                            id: '1-1',
+                            author: 'WiseSister456',
+                            content: 'According to Nepali law, you have equal rights to property acquired during marriage. Don\'t let anyone tell you otherwise. Consider consulting a lawyer.',
+                            date: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+                        }
+                    ]
+                },
+                {
+                    id: '2',
+                    title: 'Workplace harassment - what should I do?',
+                    content: 'My supervisor has been making inappropriate comments. I feel uncomfortable but I\'m afraid of losing my job if I report it. Any suggestions?',
+                    author: 'StrongVoice789',
+                    date: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    replies: [
+                        {
+                            id: '2-1',
+                            author: 'CourageousFriend321',
+                            content: 'You have legal protection against workplace harassment. Document everything and contact the Women Helpline (1145) for guidance. Your job is protected by law.',
+                            date: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString()
+                        }
+                    ]
+                }
+            ];
+            localStorage.setItem('herlegal_posts', JSON.stringify(posts));
+        }
+        
+        const postForm = document.getElementById('postForm');
+        const postsContainer = document.getElementById('postsContainer');
+        const emptyState = document.getElementById('emptyState');
+
+        function generateAnonymousName() {
+            const adjectives = ['Brave', 'Strong', 'Courageous', 'Wise', 'Hopeful', 'Resilient'];
+            const nouns = ['Warrior', 'Sister', 'Friend', 'Survivor', 'Advocate', 'Voice'];
+            const adj = adjectives[Math.floor(Math.random() * adjectives.length)];
+            const noun = nouns[Math.floor(Math.random() * nouns.length)];
+            return `${adj}${noun}${Math.floor(Math.random() * 1000)}`;
+        }
+
+        function formatDate(date) {
+            const now = new Date();
+            const diff = now - date;
+            const minutes = Math.floor(diff / 60000);
+            const hours = Math.floor(diff / 3600000);
+            const days = Math.floor(diff / 86400000);
+
+            if (minutes < 1) return currentLang === 'en' ? 'Just now' : 'अहिले';
+            if (minutes < 60) return `${minutes} ${currentLang === 'en' ? 'min ago' : 'मिनेट अघि'}`;
+            if (hours < 24) return `${hours} ${currentLang === 'en' ? 'hr ago' : 'घण्टा अघि'}`;
+            if (days < 7) return `${days} ${currentLang === 'en' ? 'days ago' : 'दिन अघि'}`;
+            return date.toLocaleDateString();
+        }
+
+        function renderPost(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post';
+            postDiv.dataset.postId = post.id;
+
+            const postDate = new Date(post.date);
+            const replyBtnText = currentLang === 'en' ? 'Reply' : 'जवाफ दिनुहोस्';
+
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <span class="post-author">${post.author}</span>
+                    <span class="post-date">${formatDate(postDate)}</span>
+                </div>
+                <div class="post-content">
+                    <h4 style="margin-bottom: 10px; color: #667eea;">${post.title}</h4>
+                    <p>${post.content.replace(/\n/g, '<br>')}</p>
+                </div>
+                <div class="post-actions">
+                    <button class="reply-btn" onclick="toggleReplyForm('${post.id}')">${replyBtnText}</button>
+                </div>
+                <div class="reply-form" id="replyForm-${post.id}">
+                    <textarea class="form-textarea" id="replyContent-${post.id}" placeholder="${currentLang === 'en' ? 'Enter your reply...' : 'आफ्नो जवाफ प्रविष्ट गर्नुहोस्...'}" rows="3"></textarea>
+                    <div style="margin-top: 10px; display: flex; gap: 10px;">
+                        <button type="button" class="btn btn-primary" onclick="submitReply('${post.id}')" style="padding: 8px 16px; font-size: 14px;">${currentLang === 'en' ? 'Submit Reply' : 'जवाफ पेश गर्नुहोस्'}</button>
+                        <button type="button" class="btn" onclick="toggleReplyForm('${post.id}')" style="padding: 8px 16px; font-size: 14px; background: #e0e0e0; color: #333;">${currentLang === 'en' ? 'Cancel' : 'रद्द गर्नुहोस्'}</button>
+                    </div>
+                </div>
+                <div class="replies-container" id="replies-${post.id}">
+                    ${renderReplies(post.replies || [])}
+                </div>
+            `;
+
+            return postDiv;
+        }
+
+        function renderReplies(replies) {
+            if (!replies || replies.length === 0) return '';
+            return replies.map(reply => {
+                const replyDate = new Date(reply.date);
+                return `
+                    <div class="reply">
+                        <div class="reply-header">
+                            <span class="reply-author">${reply.author}</span>
+                            <span class="reply-date">${formatDate(replyDate)}</span>
+                        </div>
+                        <div class="reply-content">${reply.content.replace(/\n/g, '<br>')}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderAllPosts() {
+            if (posts.length === 0) {
+                emptyState.style.display = 'block';
+                postsContainer.innerHTML = '';
+                postsContainer.appendChild(emptyState);
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            postsContainer.innerHTML = '';
+            posts.forEach(post => {
+                postsContainer.appendChild(renderPost(post));
+            });
+        }
+
+        function toggleReplyForm(postId) {
+            const replyForm = document.getElementById(`replyForm-${postId}`);
+            replyForm.classList.toggle('active');
+            if (replyForm.classList.contains('active')) {
+                document.getElementById(`replyContent-${postId}`).focus();
+            }
+        }
+
+        window.toggleReplyForm = toggleReplyForm;
+
+        function submitReply(postId) {
+            const replyContent = document.getElementById(`replyContent-${postId}`).value.trim();
+            if (!replyContent) return;
+
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+
+            if (!post.replies) post.replies = [];
+
+            post.replies.push({
+                id: Date.now().toString(),
+                author: generateAnonymousName(),
+                content: replyContent,
+                date: new Date().toISOString()
+            });
+
+            localStorage.setItem('herlegal_posts', JSON.stringify(posts));
+            renderAllPosts();
+            document.getElementById(`replyContent-${postId}`).value = '';
+        }
+
+        window.submitReply = submitReply;
+
+        postForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const title = document.getElementById('postTitle').value.trim();
+            const content = document.getElementById('postContent').value.trim();
+
+            if (!title || !content) return;
+
+            const newPost = {
+                id: Date.now().toString(),
+                title: title,
+                content: content,
+                author: generateAnonymousName(),
+                date: new Date().toISOString(),
+                replies: []
+            };
+
+            posts.unshift(newPost);
+            localStorage.setItem('herlegal_posts', JSON.stringify(posts));
+
+            document.getElementById('postTitle').value = '';
+            document.getElementById('postContent').value = '';
+            renderAllPosts();
+
+            // Scroll to the new post
+            setTimeout(() => {
+                const newPostEl = document.querySelector(`[data-post-id="${newPost.id}"]`);
+                if (newPostEl) {
+                    newPostEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    newPostEl.style.animation = 'fadeIn 0.5s ease';
+                }
+            }, 100);
+        });
+
+        // Initialize
+        renderAllPosts();
+    </script>
 </body>
 </html>
